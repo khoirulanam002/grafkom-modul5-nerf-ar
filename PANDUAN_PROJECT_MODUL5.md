@@ -16,7 +16,7 @@ laporan — laporan lengkap beserta buktinya ada di [`LAPORAN_MODUL5.md`](LAPORA
 | Preliminary Study (Pre-Module), Q1–Q5 | **selesai** | [`PRELIMINARY_STUDY_MODULE5.md`](PRELIMINARY_STUDY_MODULE5.md) |
 | Lab 1 (5 butir) | **selesai** | `lab1_pinhole_trace.py` + Laporan §Lab 1 |
 | Lab 2 (4 butir) | **selesai** | `lab2_my_scene.py`, `lab2_gradient_break.py`, `lab2_improvements.py` + Laporan §Lab 2 |
-| Lab 3 (6 butir) | **5 dari 6 selesai** | `ar_app/lab3_*.py` + Laporan §Lab 3 |
+| Lab 3 (6 butir) | **selesai**; butir 3 tinggal 1 setelan di GitHub | `ar_app/lab3_*.py` + Laporan §Lab 3 |
 | Analysis Assignment A1–A5 | **selesai** | Laporan §Analysis Assignment |
 | Optional Extension Labs | tidak dinilai (reading only) | Laporan Lampiran C |
 | Diagram, tabel, perhitungan | **selesai, 13 gambar** | `make_figures_m5.py` → `figures/` |
@@ -26,12 +26,18 @@ laporan — laporan lengkap beserta buktinya ada di [`LAPORAN_MODUL5.md`](LAPORA
 > Lab 4.** Yang muncul setelah Lab 3 adalah *Optional Extension Labs*, dan modul menyatakan
 > sendiri bahwa bagian itu **"reading / exploration only — not graded"**.
 
-**Satu hal yang belum dikerjakan, dan alasannya** — Lab 3 butir 3 (publikasi ke GitHub
-Pages). Folder ini bukan repositori git, dan menerbitkan halaman ke internet di bawah akun
-GitHub Anda adalah tindakan keluar yang memerlukan izin Anda. Perlu dua hal dari Anda: nama
-akun GitHub dan nama repositori yang diinginkan. Selain itu, sesi AR di perangkat fisik juga
-tidak bisa saya lakukan — Chromium headless melaporkan `canActivateAR = false`. Kedua hal ini
-dinyatakan terbuka di laporan, bukan disembunyikan.
+**Dua hal yang belum tuntas, dan alasannya.**
+
+1. **Tombol Pages.** Repositorinya **sudah terbit** —
+   <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, commit `349d570`, 92 berkas, di
+   cabang `main` dan `gh-pages`. Yang tersisa cuma **satu setelan di web GitHub**:
+   *Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save*. Itu setelan akun,
+   bukan operasi git, jadi harus Anda yang menekan. Begitu disimpan, URL deliverable Lab 3
+   butir 3 menjadi `https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`.
+2. **Uji AR di perangkat fisik** — tidak bisa saya lakukan; Chromium headless melaporkan
+   `canActivateAR = false`.
+
+Keduanya dinyatakan terbuka di laporan, bukan disembunyikan.
 
 ---
 
@@ -214,7 +220,7 @@ melaporkan sebaran ±σ. Kesimpulan akhir: korelasi dengan **sebaran sudut +0.94
 |---|---|---|---|
 | 1 | Ganti model **atau** tulis 5 hotspot baru dengan konten riset sendiri (catat sumbernya) | ✔ (opsi b) | `ar_app/lab3_make_hotspots.py`; 5 hotspot baru + field `sources` |
 | 2 | **Tulis prediksi lebih dulu**, baru uji, lalu rekonsiliasi | ✔ | `ar_app/LAB3_PREDICTION.md` (P1–P5, ditulis sebelum browser) + Laporan §Lab 3.2 |
-| 3 | Publikasikan `ar_app/` ke **GitHub Pages**; deliverable-nya URL | ✖ **menunggu Anda** | Perlu nama akun GitHub + nama repo. Lihat §0 |
+| 3 | Publikasikan `ar_app/` ke **GitHub Pages**; deliverable-nya URL | ✔ terbit, **Pages belum di-ON** | Repo: `khoirulanam002/grafkom-modul5-nerf-ar`, commit `349d570`. Tinggal *Settings → Pages → main / root → Save*. Lihat §0 |
 | 4 | Reproduce-from-clean; catat baris "Verified" termasuk **perangkat fisik** untuk uji AR | ✔ sebagian | Clone bersih + venv baru; `tests.py` 17 ok; GLB **byte-identical** (sha256 `71f19e78…`, 9604 B). **Perangkat AR fisik: tidak ada** — dinyatakan |
 | 5 | Satu paragraf: cara mengganti candi prosedural dengan model Modul 3/4 | ✔ | Laporan §Lab 3.5 |
 | 6 | Refleksi ½ halaman: apa yang diambil alih `<model-viewer>`, apa yang tetap tanggung jawab Anda | ✔ | Laporan §Lab 3.6 |

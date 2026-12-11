@@ -935,26 +935,91 @@ ALL CHECKS PASSED (10 ok)
 Note the titles in that transcript are **my** content, confirming the app is serving my theme and not
 the lecturer's.
 
-**GitHub Pages: not published — and this is the one deliverable that is genuinely incomplete.**
-I am stating this plainly rather than implying otherwise. Two blockers, neither technical:
+**Repository published 2026-12-11; GitHub Pages hosting not yet switched on.** The two blockers
+recorded below were resolved on 11 December and the work is now public:
 
-1. This directory is **not a git repository** (`git rev-parse` fails; there is a `.gitignore` but no
-   `.git`), so there is nothing to push.
-2. Publishing to GitHub Pages pushes this work to a **public URL under the student's own GitHub
-   account**. That is an outward-facing, hard-to-undo action tied to a personal identity, and it is
-   not mine to perform unasked.
+> **<https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>** — branch `main`,
+> commit `349d5703c002f840325d7fff720c75060d782587`, 92 files.
 
-Everything that *can* be prepared is prepared. `ar_app/` is a self-contained static site with no
-build step (`model-viewer` loads from jsDelivr CDN; everything else is relative paths), it is
-verified to serve correctly over HTTP, and it needs no server-side anything. The remaining steps are:
+What remains is a **repository setting, not a code or content problem**: *Settings → Pages →
+Source: Deploy from a branch → `main` / `/ (root)` → Save*. GitHub no longer auto-enables Pages
+when a `gh-pages` branch appears (that behaviour was retired), which I confirmed by pushing one and
+polling the Pages API — it still returns `404 Not Found`. Both `main` and `gh-pages` point at the
+same commit, so either may be selected in that dropdown. Once saved, the deliverable URL is:
+
+> **`https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`**
+
+(The `/ar_app/` suffix follows from the choice to publish the **whole** `Module5/` folder as one
+repository, which is what lets a marker satisfy item 4 — clone, `pip install -r requirements.txt`,
+`python tests.py` — from the same URL they open on their phone. Publishing only `ar_app/` would
+have given a shorter URL but split the two deliverables across two repositories.)
+
+**What was deliberately kept out of the public repository.** Publishing is not the same as
+publishing *everything*:
+
+| excluded | why |
+|---|---|
+| `Module5_EN.pdf` | The lecturer's course handout. It is teaching material belonging to the course, not student work, and redistributing it publicly is not mine or the student's call. Excluded via `.gitignore` (`*_EN.pdf`). |
+| `out/` | Already in the lecturer's `.gitignore`. Regenerable, and the same evidence is committed as `figures/m5_fig11…13`. |
+| `__pycache__/`, `*.pyc` | Build noise. |
+
+**Commit identity.** `user.email` was set **repository-scoped** to
+`khoirulanam002@users.noreply.github.com`, not to a personal address. A commit author e-mail is
+permanent, public, and machine-harvestable once pushed; the noreply form satisfies GitHub's
+attribution without putting a real inbox into a public log. The machine's global git identity was
+left unset rather than altered.
+
+**A real defect caught by the publication audit, before it shipped.** Staging the files produced
+CRLF warnings for all sixteen `.ppm` captures: Git had classified them as **text**, because a
+binary P6 file opens with the ASCII header `P6\n20 16\n255\n`. On checkout it would have rewritten
+those newlines, changing the files' length — which would break both the `reproduce-from-clean`
+claim (item 4) and, for any binary that did contain a `0x0A`, the data itself. Measuring showed the
+pixel data happened to contain **zero** `0x0A` bytes in all sixteen files, so nothing was lost; but
+that is luck per-render, not a property of the format. A `.gitattributes` now pins `*.ppm`, `*.glb`,
+`*.png`, `*.pdf` and `*.docx` as `binary` and the web sources to `eol=lf`, after which re-staging
+produced **zero** warnings. This matters beyond tidiness: the provenance claim for
+`pusaka_temple.glb` is stated as a byte-exact sha256, and a single rewritten byte would have made
+that claim false.
+
+**Pre-publication scan.** Before pushing, the committed tree was searched for credentials
+(`ghp_`, `github_pat_`, AWS keys, private-key headers), personal identifiers (the author's real
+e-mail address, phone patterns) and leaked local paths (`C:\Users\…`, `d:\tugas…`). All three
+searches returned nothing.
+
+For the record, the two blockers that applied until 10 December were:
+
+1. The directory was **not a git repository** (`git rev-parse` failed; a `.gitignore` existed but no
+   `.git`), so there was nothing to push.
+2. Publishing pushes this work to a **public URL under the student's own GitHub account** — an
+   outward-facing, hard-to-undo action tied to a personal identity, and not mine to perform unasked.
+   It was performed only after the account and repository name were supplied.
+
+`ar_app/` is a self-contained static site with no build step (`model-viewer` loads from the jsDelivr
+CDN; everything else is a relative path), so it needs no server-side anything. What was actually
+run, in order:
 
 ```bash
-cd ar_app
-git init && git add . && git commit -m "Module 5: Pusaka3D AR Explainer"
-gh repo create <name> --public --source=. --push
-# then: repo Settings -> Pages -> Deploy from branch -> main / root
-# deliverable URL: https://<user>.github.io/<name>/
+# 1. local repository, with an identity that does not leak a personal inbox
+git init -b main
+git config user.name  "khoirulanam002"                      # repo-scoped, not --global
+git config user.email "khoirulanam002@users.noreply.github.com"
+
+# 2. keep the lecturer's handout out of a public repo
+#    (.gitignore gains *_EN.pdf; the original is preserved as .gitignore.orig)
+
+# 3. stop Git from rewriting newlines inside binary captures
+#    (.gitattributes pins *.ppm *.glb *.png *.pdf *.docx as binary)
+git add --renormalize -A .          # 0 CRLF warnings after this, 44 before
+
+git commit                          # 92 files -> 349d570
+git remote add origin https://github.com/khoirulanam002/grafkom-modul5-nerf-ar.git
+git push -u origin main             # verified: local HEAD == origin/main
 ```
+
+The one step that is **not** a git operation, and therefore not one I could perform, is switching
+Pages on in the repository's settings — it is an account-level configuration change, and there is no
+`gh` CLI or API token on this machine (the push itself succeeded through Git Credential Manager,
+which authorises git transport only).
 
 **Why HTTPS is required, not just nice to have:** WebXR and Android Scene Viewer activate only from a
 secure context (HTTPS or `localhost`). Plain HTTP over a LAN IP will leave the "View in your space"
@@ -1396,10 +1461,15 @@ PASSED (10 ok)** against the clean clone. The rebuilt `.glb` is **byte-identical
 `71f19e78b54a10d55d95bf84ff5c5946…`, 9604 bytes) to the working copy, under a different NumPy major
 version — so determinism is verified, not assumed.
 
-**Hosted AR app URL: not yet published.** See §3.3: this directory is not a git repository, and
-publishing to GitHub Pages is an outward-facing action under the student's own account. The site is
-build-step-free and verified to serve correctly; the exact commands are given in §3.3 and I can run
-them as soon as the account and repository name are chosen.
+**Source published; hosting not yet switched on.** 2026-12-11, with the owner's authorisation:
+<https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, commit
+`349d5703c002f840325d7fff720c75060d782587`, 92 files, `main` and `gh-pages` both at that SHA, local
+`HEAD` == `origin/main`, and the lecturer's `Module5_EN.pdf` deliberately absent from the tree. The
+one remaining step is *Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save* — a
+repository-settings change rather than a git operation, so it is the owner's to make; the Pages API
+answered `404` at the time of writing. On saving, the deliverable URL becomes
+`https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`, and that sub-path was rehearsed
+against the lecturer's own `verify_ar_app.py` before publishing (§3.3).
 
 **For the viva**, the commit I would walk is the `app.js` language-toggle fix (§3.1): a four-line
 change where the original code's own comment described behaviour the body did not implement, the

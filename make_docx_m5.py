@@ -255,6 +255,7 @@ def detex(t):
 
 
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
 CODE_RE = re.compile(r"`([^`]+)`")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*", re.S)
 ITAL_RE = re.compile(r"(?<!\*)\*([^*\n]+?)\*(?!\*)")
@@ -283,6 +284,10 @@ def _emit_text(par, text, size, bold, italic, spans):
 
 
 def _emit_links(par, text, size, bold, italic):
+    # A Markdown autolink, <https://...>, has no label, so LINK does not match it and
+    # the angle brackets would print literally. Rewrite it as a label-equals-URL link
+    # and suppress the trailing " <url>" that labelled links get.
+    text = AUTOLINK.sub(lambda m: f"[{m.group(1)}]({m.group(1)})", text)
     pos = 0
     for m in LINK.finditer(text):
         if m.start() > pos:
@@ -293,7 +298,10 @@ def _emit_links(par, text, size, bold, italic):
         r.bold, r.italic = bold, italic
         r.font.size = Pt(size)
         url = m.group(2)
-        if url.startswith("http"):
+        if url.startswith("http") and url == m.group(1):
+            r.underline = True
+            r.font.color.rgb = RGBColor(0x1D, 0x4E, 0xD8)
+        elif url.startswith("http"):
             r.underline = True
             r.font.color.rgb = RGBColor(0x1D, 0x4E, 0xD8)
             u = par.add_run(f" <{url}>")
