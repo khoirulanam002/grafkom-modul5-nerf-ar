@@ -135,7 +135,9 @@ python verify_ar_app.py             # -> ALL CHECKS PASSED (10 ok)
    the `.glb` in a real WebGL canvas, all 5 hotspots inject and respond to
    taps with the correct bilingual text, and the "View in your space" button
    is present. Before this module fully meets the MASTER Definition of Done,
-   open the hosted app on an actual Android phone (Chrome, triggers Scene
+   open <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> —
+   now live over HTTPS, so Scene Viewer and Quick Look will actually
+   activate — on an actual Android phone (Chrome, triggers Scene
    Viewer) and an iPhone (Safari, triggers Quick Look via a generated
    `.usdz` -- see the note in `Module5_EN.tex`) and confirm the model
    anchors to a real surface at a plausible scale. Record the device +
@@ -175,7 +177,7 @@ Everything below this line was added by the student; nothing above it was edited
 | **[`PANDUAN_PROJECT_MODUL5.md`](PANDUAN_PROJECT_MODUL5.md)** | **Read this first.** The outline (*garis besar*) of every instruction in `Module5_EN.pdf`, mapped to where it is answered — including §1.3's industry table and §10.2's one-command-per-task table. Written in Indonesian. |
 | **[`PRELIMINARY_STUDY_MODULE5.md`](PRELIMINARY_STUDY_MODULE5.md)** | The Pre-Module assignment (§4), Q1–Q5, with the by-hand ray (Q1b) and compositing (Q2c) worked digit by digit. |
 | **[`LAPORAN_MODUL5.md`](LAPORAN_MODUL5.md)** | Lab 1, Lab 2, Lab 3 and the Analysis Assignment (A1–A5), with every transcript. |
-| **`LAPORAN_MODUL5.docx`** | The Word report: the two documents above plus a 13-figure appendix. **72 pages**, rendered from the Markdown by `make_docx_m5.py`, so the two can never disagree. |
+| **`LAPORAN_MODUL5.docx`** | The Word report: the two documents above plus a 13-figure appendix. **73 pages**, rendered from the Markdown by `make_docx_m5.py`, so the two can never disagree. |
 | **`figures/`** | 13 figures, each as `.png` *and* vector `.pdf`. Rebuild them all with `python make_figures_m5.py`. |
 
 > **Note on the lab count.** The module contains **three** graded labs (§14.1, §14.2, §14.3).
@@ -187,17 +189,15 @@ Everything below this line was added by the student; nothing above it was edited
 `python-docx` (`pip install python-docx`). Nothing in the lecturer's pipeline needs it, and
 `requirements.txt` was left unedited; the `.docx` is a convenience, the Markdown is the source.
 
-Two things are **not** done, and are declared rather than quietly skipped:
+**Lab 3 item 3 is live:** <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> —
+served from <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, and verified against the
+live HTTPS URL by the lecturer's own `verify_ar_app.py` (**ALL CHECKS PASSED, 10 ok**).
 
-1. **The Pages switch.** The repository itself **is** published —
-   <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, commit `349d570`, 92 files, on both
-   `main` and `gh-pages`. What remains is one setting in the repository's own web UI
-   (*Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save*), which is an
-   account-level configuration change rather than a git operation, so it is the owner's to make.
-   Once saved, the Lab 3 item 3 URL is
-   `https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`. That the app survives being
-   served from a sub-path was **tested, not assumed** — see `LAPORAN_MODUL5.md` §3.3.
-2. **The physical-device AR test** (headless Chromium reports `canActivateAR = false`).
+**One thing is still not done**, and is declared rather than quietly skipped: the
+**physical-device AR test**. Headless Chromium reports `canActivateAR = false`, so the final
+WebXR / Scene Viewer / Quick Look handoff has been verified up to — but not through — the point
+where a real phone takes over. The host is now HTTPS, which is the prerequisite that was missing,
+so the test is a phone away rather than blocked (see "Known deviations" item 4).
 
 ## Asset provenance
 
@@ -240,15 +240,19 @@ python lab3_make_hotspots.py   # <-- MUST be last: installs the student's Lab 3 
 > **Physical device AR tested on: NONE.** No real WebXR / Android Scene Viewer / iOS Quick Look
 > session was launched on hardware; the live page reports `canActivateAR = false` in desktop headless
 > Chromium. "Known deviations" item 4 above therefore **remains open**.
-> **Source published, hosting not yet switched on** — 2026-12-11, pushed with the owner's
-> authorisation to <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar> (commit
-> `349d5703c002f840325d7fff720c75060d782587`, 92 files; local `HEAD` == `origin/main`;
-> `Module5_EN.pdf` deliberately absent). The Pages API still answers `404`, because
-> *Settings → Pages* has not been switched on; that is a repository-settings change, not a git
-> operation. Sub-path serving was rehearsed first: the whole of `ar_app/` was copied under
-> `.../pusaka3d-ar/`, served on `localhost:8751`, and the **lecturer's own unmodified**
-> `verify_ar_app.py` was pointed at `http://localhost:8751/pusaka3d-ar` →
-> **ALL CHECKS PASSED (10 ok)**. See `LAPORAN_MODUL5.md` §3.3.
+> **Published and live** — 2026-12-11, pushed with the owner's authorisation to
+> <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar> (initial publication commit
+> `349d5703c002f840325d7fff720c75060d782587`, 92 files; local `HEAD` == `origin/main` ==
+> `origin/gh-pages`; `Module5_EN.pdf` deliberately absent from the tree).
+> **Hosted AR app URL:** <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/>
+> Verified against that live URL, not just locally: every asset returns HTTP 200 with the right
+> content type (`index.html`, `style.css`, `app.js`, `assets/pusaka_temple.glb` as
+> `model/gltf-binary`, `assets/hotspots.json`), the served `.glb` is **sha256-identical** to the
+> local file (`71f19e78b54a10d55d95bf84ff5c5946…`, 9604 bytes — so `.gitattributes` held through
+> GitHub's own checkout), and the **lecturer's own unmodified** `verify_ar_app.py`, pointed at the
+> live HTTPS base URL, reports **ALL CHECKS PASSED (10 ok)** against the student's own Lab 3
+> hotspot content. The sub-path hazard had been rehearsed beforehand on `localhost:8751` under
+> `.../pusaka3d-ar/` (also 10 ok). See `LAPORAN_MODUL5.md` §3.3.
 
 ## Changes to the lecturer's files
 

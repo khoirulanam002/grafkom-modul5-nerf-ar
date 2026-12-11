@@ -935,19 +935,46 @@ ALL CHECKS PASSED (10 ok)
 Note the titles in that transcript are **my** content, confirming the app is serving my theme and not
 the lecturer's.
 
-**Repository published 2026-12-11; GitHub Pages hosting not yet switched on.** The two blockers
-recorded below were resolved on 11 December and the work is now public:
+**Published and live, 2026-12-11.** The two blockers recorded below were resolved on 11 December
+and the work is public:
 
 > **<https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>** — branch `main`,
-> commit `349d5703c002f840325d7fff720c75060d782587`, 92 files.
-
-What remains is a **repository setting, not a code or content problem**: *Settings → Pages →
-Source: Deploy from a branch → `main` / `/ (root)` → Save*. GitHub no longer auto-enables Pages
-when a `gh-pages` branch appears (that behaviour was retired), which I confirmed by pushing one and
-polling the Pages API — it still returns `404 Not Found`. Both `main` and `gh-pages` point at the
-same commit, so either may be selected in that dropdown. Once saved, the deliverable URL is:
-
+> initial publication commit `349d5703c002f840325d7fff720c75060d782587`, 92 files.
+>
+> **Deliverable URL (Lab 3 item 3):**
 > **`https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`**
+
+**How the hosted site was verified, and one wrong inference I had to retract.** My first conclusion
+was that Pages had not been switched on, because `GET /repos/<owner>/<repo>/pages` answered
+`404 Not Found`. That inference was wrong, and it is worth recording *why*, because it is the same
+mistake this module spends sixteen sections warning about — trusting an indicator instead of the
+thing it stands for. The Pages REST endpoint requires an authenticated token with Pages read
+permission; unauthenticated, it answers `404` whether Pages is enabled or not, so a `404` there
+carries no information about the site's state. There is no token on this machine (the push went
+through Git Credential Manager, which authorises git transport only), so that check could never have
+answered the question.
+
+Fetching the site itself did answer it:
+
+| probe | result |
+|---|---|
+| `GET …/ar_app/` | `200`, `text/html`, 3087 B |
+| `…/style.css`, `…/app.js` | `200`, `text/css` / `application/javascript` |
+| `…/assets/pusaka_temple.glb` | `200`, **`model/gltf-binary`**, **9604 B** |
+| `…/assets/hotspots.json` | `200`, `application/json`, 9237 B |
+| sha256 of the **served** `.glb` | `71f19e78b54a10d55d95bf84ff5c5946…` — **identical** to the local file |
+| `verify_ar_app.py <live HTTPS base URL>` | **ALL CHECKS PASSED (10 ok)** |
+
+Two of those rows are worth more than the rest. The served `.glb` being sha256-identical to the
+local one proves the `.gitattributes` fix below survived GitHub's own checkout — the byte-exact
+provenance claim in §3.1 holds for the copy a marker actually downloads, not merely for the copy on
+my disk. And the last row is the lecturer's **own unmodified verifier**, pointed at the public URL
+rather than at `localhost`: the model parses and renders in a real WebGL canvas, all five of *my*
+hotspots inject and respond, the language toggle switches the open panel, quiz mode picks a target,
+and no uncaught JS error occurs — over HTTPS, from a sub-path, on someone else's server.
+
+Both `main` and `gh-pages` point at the same commit, so whichever branch the Pages dropdown holds,
+the content served is the same.
 
 (The `/ar_app/` suffix follows from the choice to publish the **whole** `Module5/` folder as one
 repository, which is what lets a marker satisfy item 4 — clone, `pip install -r requirements.txt`,
@@ -1016,10 +1043,11 @@ git remote add origin https://github.com/khoirulanam002/grafkom-modul5-nerf-ar.g
 git push -u origin main             # verified: local HEAD == origin/main
 ```
 
-The one step that is **not** a git operation, and therefore not one I could perform, is switching
-Pages on in the repository's settings — it is an account-level configuration change, and there is no
-`gh` CLI or API token on this machine (the push itself succeeded through Git Credential Manager,
-which authorises git transport only).
+Hosting then became active without any further action from me — `has_pages` is `true` on the public
+repository API and the site answers `200`. I cannot tell from an unauthenticated API whether the
+`gh-pages` push or a manual *Settings → Pages* save turned it on, and I will not guess: what is
+verified is the end state, checked by fetching the site and by running the lecturer's verifier
+against it.
 
 **Why HTTPS is required, not just nice to have:** WebXR and Android Scene Viewer activate only from a
 secure context (HTTPS or `localhost`). Plain HTTP over a LAN IP will leave the "View in your space"
@@ -1461,15 +1489,17 @@ PASSED (10 ok)** against the clean clone. The rebuilt `.glb` is **byte-identical
 `71f19e78b54a10d55d95bf84ff5c5946…`, 9604 bytes) to the working copy, under a different NumPy major
 version — so determinism is verified, not assumed.
 
-**Source published; hosting not yet switched on.** 2026-12-11, with the owner's authorisation:
-<https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, commit
-`349d5703c002f840325d7fff720c75060d782587`, 92 files, `main` and `gh-pages` both at that SHA, local
-`HEAD` == `origin/main`, and the lecturer's `Module5_EN.pdf` deliberately absent from the tree. The
-one remaining step is *Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save* — a
-repository-settings change rather than a git operation, so it is the owner's to make; the Pages API
-answered `404` at the time of writing. On saving, the deliverable URL becomes
-`https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`, and that sub-path was rehearsed
-against the lecturer's own `verify_ar_app.py` before publishing (§3.3).
+**Hosted AR app URL: `https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`** — live,
+and verified *as hosted*, not merely as prepared. Published 2026-12-11 with the owner's
+authorisation from <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar> (initial publication
+commit `349d5703c002f840325d7fff720c75060d782587`, 92 files; `main` and `gh-pages` at the same SHA;
+the lecturer's `Module5_EN.pdf` deliberately absent from the tree). Against the live HTTPS URL:
+every asset returns `200` with the correct content type, the served `.glb` is **sha256-identical**
+to the local file (`71f19e78…`, 9604 bytes — so the `.gitattributes` fix held through GitHub's own
+checkout), and the lecturer's **own unmodified** `verify_ar_app.py` reports **ALL CHECKS PASSED
+(10 ok)**. One inference I had made along the way was wrong and is retracted in §3.3: an
+unauthenticated Pages API returns `404` regardless of whether Pages is on, so that `404` never meant
+what I first read into it.
 
 **For the viva**, the commit I would walk is the `app.js` language-toggle fix (§3.1): a four-line
 change where the original code's own comment described behaviour the body did not implement, the

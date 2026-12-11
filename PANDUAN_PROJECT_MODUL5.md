@@ -16,7 +16,7 @@ laporan — laporan lengkap beserta buktinya ada di [`LAPORAN_MODUL5.md`](LAPORA
 | Preliminary Study (Pre-Module), Q1–Q5 | **selesai** | [`PRELIMINARY_STUDY_MODULE5.md`](PRELIMINARY_STUDY_MODULE5.md) |
 | Lab 1 (5 butir) | **selesai** | `lab1_pinhole_trace.py` + Laporan §Lab 1 |
 | Lab 2 (4 butir) | **selesai** | `lab2_my_scene.py`, `lab2_gradient_break.py`, `lab2_improvements.py` + Laporan §Lab 2 |
-| Lab 3 (6 butir) | **selesai**; butir 3 tinggal 1 setelan di GitHub | `ar_app/lab3_*.py` + Laporan §Lab 3 |
+| Lab 3 (6 butir) | **selesai**; butir 3 **sudah live** di GitHub Pages | `ar_app/lab3_*.py` + Laporan §Lab 3 |
 | Analysis Assignment A1–A5 | **selesai** | Laporan §Analysis Assignment |
 | Optional Extension Labs | tidak dinilai (reading only) | Laporan Lampiran C |
 | Diagram, tabel, perhitungan | **selesai, 13 gambar** | `make_figures_m5.py` → `figures/` |
@@ -26,18 +26,24 @@ laporan — laporan lengkap beserta buktinya ada di [`LAPORAN_MODUL5.md`](LAPORA
 > Lab 4.** Yang muncul setelah Lab 3 adalah *Optional Extension Labs*, dan modul menyatakan
 > sendiri bahwa bagian itu **"reading / exploration only — not graded"**.
 
-**Dua hal yang belum tuntas, dan alasannya.**
+**Deliverable Lab 3 butir 3 — URL-nya sudah hidup:**
 
-1. **Tombol Pages.** Repositorinya **sudah terbit** —
-   <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, commit `349d570`, 92 berkas, di
-   cabang `main` dan `gh-pages`. Yang tersisa cuma **satu setelan di web GitHub**:
-   *Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save*. Itu setelan akun,
-   bukan operasi git, jadi harus Anda yang menekan. Begitu disimpan, URL deliverable Lab 3
-   butir 3 menjadi `https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/`.
-2. **Uji AR di perangkat fisik** — tidak bisa saya lakukan; Chromium headless melaporkan
-   `canActivateAR = false`.
+> **<https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/>**
+>
+> Sumbernya: <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar> (commit publikasi
+> awal `349d570`, 92 berkas, `main` dan `gh-pages` di SHA yang sama).
 
-Keduanya dinyatakan terbuka di laporan, bukan disembunyikan.
+Yang dicek **ke URL hidupnya**, bukan cuma di lokal: semua berkas balas `200` dengan
+content-type benar, `.glb` yang disajikan **sha256-nya identik** dengan berkas lokal
+(`71f19e78…`, 9604 byte — artinya `.gitattributes` bertahan melewati checkout GitHub
+sendiri), dan **`verify_ar_app.py` milik dosen** (tanpa diubah) diarahkan ke URL HTTPS itu
+→ **ALL CHECKS PASSED (10 ok)**.
+
+**Satu hal yang masih belum bisa saya kerjakan:** **uji AR di perangkat fisik** — Chromium
+headless melaporkan `canActivateAR = false`. Bedanya sekarang: host-nya sudah HTTPS (syarat
+wajib WebXR/Scene Viewer), jadi Anda tinggal membuka URL di atas pakai HP — Android (Chrome
+→ Scene Viewer) atau iPhone (Safari → Quick Look). Ini tetap dinyatakan terbuka di laporan,
+bukan disembunyikan.
 
 ---
 
@@ -220,7 +226,7 @@ melaporkan sebaran ±σ. Kesimpulan akhir: korelasi dengan **sebaran sudut +0.94
 |---|---|---|---|
 | 1 | Ganti model **atau** tulis 5 hotspot baru dengan konten riset sendiri (catat sumbernya) | ✔ (opsi b) | `ar_app/lab3_make_hotspots.py`; 5 hotspot baru + field `sources` |
 | 2 | **Tulis prediksi lebih dulu**, baru uji, lalu rekonsiliasi | ✔ | `ar_app/LAB3_PREDICTION.md` (P1–P5, ditulis sebelum browser) + Laporan §Lab 3.2 |
-| 3 | Publikasikan `ar_app/` ke **GitHub Pages**; deliverable-nya URL | ✔ terbit, **Pages belum di-ON** | Repo: `khoirulanam002/grafkom-modul5-nerf-ar`, commit `349d570`. Tinggal *Settings → Pages → main / root → Save*. Lihat §0 |
+| 3 | Publikasikan `ar_app/` ke **GitHub Pages**; deliverable-nya URL | ✔ **live** | <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> — diuji dengan `verify_ar_app.py` dosen ke URL HTTPS itu: **10 ok**. Lihat §0 |
 | 4 | Reproduce-from-clean; catat baris "Verified" termasuk **perangkat fisik** untuk uji AR | ✔ sebagian | Clone bersih + venv baru; `tests.py` 17 ok; GLB **byte-identical** (sha256 `71f19e78…`, 9604 B). **Perangkat AR fisik: tidak ada** — dinyatakan |
 | 5 | Satu paragraf: cara mengganti candi prosedural dengan model Modul 3/4 | ✔ | Laporan §Lab 3.5 |
 | 6 | Refleksi ½ halaman: apa yang diambil alih `<model-viewer>`, apa yang tetap tanggung jawab Anda | ✔ | Laporan §Lab 3.6 |
