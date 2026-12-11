@@ -1,0 +1,38 @@
+# Module 5 — line-ending and binary policy
+#
+# Why this file exists: this repository is authored on Windows, where Git's
+# core.autocrlf defaults to `true`. Git guessed that the .ppm captures were TEXT
+# (a binary P6 file opens with the ASCII header "P6\n20 16\n255\n"), and would
+# have rewritten their newlines to CRLF on checkout. For a binary format that is
+# corruption, and it would silently break two things the report relies on:
+#
+#   1. `reproduce-from-clean` (Lab 3 item 4) — a fresh clone must yield the same
+#      bytes the evidence was generated from.
+#   2. The provenance claim for pusaka_temple.glb, which is stated as
+#      byte-identical with a specific sha256. A mangled byte is a broken claim.
+#
+# The pixel data happened to contain no 0x0A bytes today, so nothing was lost;
+# that is luck per-render, not a guarantee. These rules remove the dependence on
+# luck.
+
+# Default: let Git normalise genuine text, but never guess at the rest.
+*                 text=auto
+
+# Rendered output and 3D assets: byte-for-byte, always.
+*.ppm             binary
+*.glb             binary
+*.gltf            binary
+*.png             binary
+*.jpg             binary
+*.jpeg            binary
+*.pdf             binary
+*.docx            binary
+
+# Keep LF in the web app so it serves identically regardless of host OS.
+*.html            text eol=lf
+*.css             text eol=lf
+*.js              text eol=lf
+*.json            text eol=lf
+*.py              text eol=lf
+*.md              text eol=lf
+*.txt             text eol=lf

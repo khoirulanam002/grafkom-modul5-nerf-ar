@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+out/
+
+# ---------------------------------------------------------------------------
+# Student additions (2026-12-11). Lines above are the lecturer's, unedited;
+# the original is preserved as .gitignore.orig
+# ---------------------------------------------------------------------------
+
+# The lecturer's course handout. This is teaching material belonging to the
+# course, not student work, so it is deliberately NOT republished to a public
+# repository. Kept locally only.
+Module5_EN.pdf
+*_EN.pdf
+
+# Word report is a build artifact of make_docx_m5.py + the two .md sources.
+# Commented out by default: it IS a submitted deliverable, so it is committed.
+# Uncomment if you would rather hand it in separately than host it publicly.
+# LAPORAN_MODUL5.docx
+
+# Local scratch / editor noise
+.vscode/
+.idea/
+*.tmp
+~$*
+desktop.ini
+Thumbs.db
