@@ -97,6 +97,25 @@ HOTSPOT_STATE = """
 }
 """
 
+# Di layar HP panel harus berada di bawah model, bukan menutupi hotspot dan tombol AR.
+PANEL_BELOW_MODEL = """
+() => {
+    const panel = document.getElementById('info-panel').getBoundingClientRect();
+    const model = document.querySelector('model-viewer').getBoundingClientRect();
+    return panel.height > 0 && panel.top >= model.bottom && panel.bottom <= window.innerHeight;
+}
+"""
+
+# Kirim event yang sama dengan yang dikirim model-viewer saat AR di dalam halaman (WebXR)
+# dimulai atau ditutup, lalu laporkan di elemen mana panel berada.
+PANEL_PARENT_AFTER = """
+(status) => {
+    const el = document.querySelector('model-viewer');
+    el.dispatchEvent(new CustomEvent('ar-status', { detail: { status } }));
+    return document.getElementById('info-panel').parentElement.tagName.toLowerCase();
+}
+"""
+
 _checks = 0
 
 
@@ -164,6 +183,8 @@ def run_checks(base_url, save_screenshot):
         title = page.inner_text("#info-title")
         check(f"klik hotspot-kubah membuka panel info (judul '{title}')",
               page.is_visible("#info-panel") and len(title) > 0)
+        check("di layar HP panel tampil utuh di bawah model, tidak menutupi hotspot",
+              page.evaluate(PANEL_BELOW_MODEL))
 
         # Sengaja tidak mengklik hotspot lagi: panel yang sedang terbuka harus ikut berganti bahasa.
         page.click("#lang-toggle")
@@ -175,6 +196,11 @@ def run_checks(base_url, save_screenshot):
         target = page.inner_text("#quiz-target")
         check(f"mode kuis menampilkan banner dan target ('{target}')",
               page.is_visible("#quiz-banner") and len(target) > 0)
+
+        during_ar = page.evaluate(PANEL_PARENT_AFTER, "session-started")
+        after_ar = page.evaluate(PANEL_PARENT_AFTER, "not-presenting")
+        check(f"panel ikut masuk ke tampilan AR, lalu kembali ke halaman ({during_ar} -> {after_ar})",
+              during_ar == "model-viewer" and after_ar == "main")
 
         check(f"tidak ada error JavaScript di halaman ({len(page_errors)} error)", not page_errors)
         browser.close()

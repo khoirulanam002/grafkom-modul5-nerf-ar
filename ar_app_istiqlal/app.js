@@ -28,11 +28,16 @@
   function titleOf(h) { return (h.title && h.title[lang]) || nameOf(h); }
   function bodyOf(h) { return (h.body && h.body[lang]) || ""; }
 
+  function openPanel() {
+    infoPanel.hidden = false;
+    infoPanel.scrollIntoView({ block: "nearest" }); // hanya menggulir kalau panel belum terlihat utuh
+  }
+
   function showInfo(hotspot) {
     shownHotspot = hotspot;
     infoTitle.textContent = titleOf(hotspot);
     infoText.textContent = bodyOf(hotspot);
-    infoPanel.hidden = false;
+    openPanel();
   }
 
   function hideInfo() {
@@ -69,7 +74,7 @@
         ? `Itu ${nameOf(hotspot)}. Yang dicari: ${nameOf(quizTarget)}.`
         : `That was ${nameOf(hotspot)}. Look for: ${nameOf(quizTarget)}.`;
     }
-    infoPanel.hidden = false;
+    openPanel();
     shownHotspot = null;
     pickNewQuizTarget();
   }
@@ -137,6 +142,17 @@
   });
 
   infoClose.addEventListener("click", hideInfo);
+
+  // Kalau AR terbuka di dalam Chrome (WebXR), HP hanya menampilkan isi <model-viewer>.
+  // Panel dan banner kuis dipindah ke sana, lalu dikembalikan setelah AR ditutup.
+  const page = infoPanel.parentElement;
+  viewer.addEventListener("ar-status", (event) => {
+    const status = event.detail.status;
+    const parent = status === "session-started" || status === "object-placed" ? viewer : page;
+    if (infoPanel.parentElement === parent) return;
+    hideInfo();
+    parent.append(infoPanel, quizBanner);
+  });
 
   // script dimuat di akhir body, DOM sudah siap
   loadHotspots();

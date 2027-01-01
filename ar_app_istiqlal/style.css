@@ -169,3 +169,46 @@ model-viewer {
 }
 
 [hidden] { display: none !important; }
+
+/* Selama AR di dalam halaman, app.js memindahkan panel dan banner kuis ke dalam
+   <model-viewer>. z-index menjaga keduanya tetap di atas nomor hotspot. */
+model-viewer > .info-panel,
+model-viewer > .quiz-banner { z-index: 10; }
+
+/* HP dan tablet tegak: panel di bawah model, supaya tidak menutupi hotspot dan tombol AR.
+   255px = bilah judul + panel tertinggi, jadi panel terlihat tanpa menggulir. */
+@media (orientation: portrait) {
+  model-viewer {
+    height: clamp(280px, 100vh - 255px, 640px);   /* browser lama yang belum kenal svh */
+    height: clamp(280px, 100svh - 255px, 640px);
+  }
+
+  main > .info-panel {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 20px);
+    max-width: 560px;
+    margin: 10px auto;
+  }
+}
+
+/* HP mendatar: layarnya pendek, jadi panel di kiri model. */
+@media (orientation: landscape) and (max-height: 500px) {
+  main > .info-panel {
+    left: 10px;
+    bottom: 10px;
+    transform: none;
+    width: 240px;
+    max-height: calc(100% - 20px);
+    overflow-y: auto;
+  }
+}
+
+/* HP sempit: judul dan tombol tetap satu baris. */
+@media (max-width: 380px) {
+  .topbar { padding: 0.6rem; }
+  .topbar h1 { font-size: 0.95rem; }
+  .topbar .pill-button { padding: 0.4rem 0.6rem; white-space: nowrap; }
+}

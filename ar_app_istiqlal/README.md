@@ -1,6 +1,6 @@
 # Masjid Istiqlal — AR Viewer terpisah (Opsi 3)
 
-Viewer AR untuk Masjid Istiqlal, dibuat dari hasil tugas Modul 2, 3, dan 4. Aplikasi ini berdiri sendiri. Aplikasi candi di `ar_app/` tidak diubah, dan Lab 3 di laporan tetap memakai candi.
+Viewer AR Masjid Istiqlal untuk Modul 5. Objeknya sama dengan modul-modul sebelumnya: modelnya dibuat dari hasil tugas Modul 2, 3, dan 4. Aplikasi ini berdiri sendiri, dan aplikasi candi di `ar_app/` tidak diubah.
 
 **Buka langsung di laptop atau HP:** <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app_istiqlal/>
 
@@ -10,7 +10,7 @@ Viewer AR untuk Masjid Istiqlal, dibuat dari hasil tugas Modul 2, 3, dan 4. Apli
 
 - **Model 3D bertekstur.** Bisa diputar dan diperbesar.
 - **5 hotspot.** Tombol bernomor yang menempel di bagian masjid.
-- **Panel info.** Ketuk hotspot untuk membaca judul dan penjelasan singkat. Tutup dengan tombol ×.
+- **Panel info.** Ketuk hotspot untuk membaca judul dan penjelasan singkat. Di HP, panel muncul di bawah model (di sisi kiri kalau HP dimiringkan), jadi hotspot lain tetap bisa diketuk. Tutup dengan tombol ×.
 - **Ganti bahasa (EN / ID).** Bahasa awalnya Indonesia. Panel yang sedang terbuka ikut berganti bahasa.
 - **Mode kuis.** Aplikasi menyebut nama satu bagian, lalu kamu mengetuk hotspot yang benar. Skor tampil di banner (benar/percobaan).
 - **AR.** Tombol **View in your space (AR)** menampilkan masjid setinggi 1 meter lewat kamera HP.
@@ -33,7 +33,15 @@ AR butuh **HTTPS**, jadi pakai alamat GitHub Pages di atas. Alamat `http://<IP-l
 4. Arahkan kamera pelan-pelan ke lantai atau meja.
 5. Setelah permukaan terdeteksi, letakkan masjid, lalu gerakkan HP untuk melihat dari dekat dan jauh.
 
-Panel info dan mode kuis hanya ada di tampilan 3D biasa, tidak di mode AR. Baca penjelasan hotspot dulu, baru masuk AR.
+Yang tampil di AR tergantung HP:
+
+| HP | AR terbuka di | Yang tampil |
+|---|---|---|
+| Android dengan Chrome dan ARCore | Chrome (WebXR) | model, hotspot, dan panel info; mode kuis ikut kalau dinyalakan sebelum masuk AR |
+| Android lain | Scene Viewer | model saja; tanpa ARCore hanya tampilan 3D, tanpa kamera |
+| iPhone | Quick Look | model saja |
+
+Kalau yang tampil hanya model, baca penjelasan hotspot dulu, baru masuk AR.
 
 ## Menjalankan di laptop
 
@@ -56,7 +64,7 @@ python -m playwright install chromium
 python verify_istiqlal.py
 ```
 
-Hasil yang benar diakhiri `ALL CHECKS PASSED (13 ok)`. Skrip ini menyalakan server sementara sendiri, lalu memeriksa model dan teksturnya, posisi kelima hotspot, panel info, ganti bahasa, mode kuis, dan tombol AR. Sesi AR di HP tidak ikut diuji.
+Hasil yang benar diakhiri `ALL CHECKS PASSED (15 ok)`. Skrip ini menyalakan server sementara sendiri, lalu memeriksa model dan teksturnya, posisi kelima hotspot, panel info dan letaknya di layar HP, ganti bahasa, mode kuis, dan tombol AR. Sesi AR di HP tidak ikut diuji; perpindahan panel ke tampilan AR hanya ditiru.
 
 Untuk menguji situs yang sudah online:
 
