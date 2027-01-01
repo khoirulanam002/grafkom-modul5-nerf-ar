@@ -293,5 +293,32 @@ File asli Pak Amirul di `ar_app/` **tidak diubah** (termasuk `pusaka_temple.glb`
 
 ---
 
+# Appendix D - Lampiran: Foto Uji AR Masjid Istiqlal
+
+Bukti uji AR fisik Masjid Istiqlal pada perangkat nyata tersimpan dalam berkas Word terpisah
+di luar repositori git (tidak di-commit):
+
+- Berkas: `Lampiran_Foto_Istiqlal_AR.docx`
+- Lokasi: `D:\tugas pak amirul\SM5 Grafika Komputer\modul5grafika\Lampiran_Foto_Istiqlal_AR.docx`
+- Judul: Lampiran Foto: Uji AR Masjid Istiqlal
+- Isi: 3 foto bukti uji AR (WhatsApp, 01/01/2027) dengan caption Gambar 1–3
+- Kolom pelengkap: Nama / Kelas / Tanggal
+
+Detail uji yang difoto:
+
+| Foto | Yang terlihat |
+|---|---|
+| Gambar 1 | Model Masjid Istiqlal bertekstur dimuat di browser HP, 5 hotspot bernomor terpasang di bagian model (kubah, menara utama, ruang salat, teras, menara sudut) |
+| Gambar 2 | Tombol "View in your space (AR)" ditekan, kamera HP diizinkan, model ditempatkan di lantai/meja, berukuran sekitar 1 meter, stabil, tidak terbalik |
+| Gambar 3 | Model Masjid Istiqlal dalam mode AR di ruang nyata, hotspot tetap menempel pada model saat kamera diputar |
+
+Data uji:
+- Perangkat: Xiaomi Redmi 10s
+- Browser: Chrome
+- Tanggal: 01/01/2027
+- Hasil: Model tampil, AR dapat diaktifkan, model ditempatkan di lantai, berukuran ~1 meter, stabil, tidak terbalik. 5 hotspot dan panel info terlihat dalam mode non-AR.
+
+---
+
 *Laporan ini dibuat sebagai versi terpisah untuk presentasi Masjid Istiqlal.
 Laporan candi asli tetap ada di `LAPORAN_MODUL5.md` dan tidak terpengaruh.*
