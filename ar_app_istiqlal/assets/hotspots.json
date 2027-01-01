@@ -2,8 +2,8 @@
   {
     "id": "kubah",
     "slot": "hotspot-kubah",
-    "position": "0m 0.58m 0.18m",
-    "normal": "0m 0.5m 1m",
+    "position": "0m 0.494m 0.131m",
+    "normal": "0m 0.7m 0.7m",
     "label": {
       "en": "Main Dome",
       "id": "Kubah Utama"
@@ -20,8 +20,8 @@
   {
     "id": "menara-utama",
     "slot": "hotspot-menara-utama",
-    "position": "-0.65m 0.94m -0.52m",
-    "normal": "-1m 0m 0m",
+    "position": "-0.469m 0.6m -0.178m",
+    "normal": "0m 0m 1m",
     "label": {
       "en": "Main Minaret",
       "id": "Menara Utama"
@@ -31,14 +31,14 @@
       "id": "Menara Utama"
     },
     "body": {
-      "en": "The tall single minaret stands apart from the main building. It is the highest point of the mosque and symbolizes the call to prayer reaching far across the city. In the model, this tower rises to the full 1.0 meter scale height.",
-      "id": "Menara tunggal yang tinggi berdiri terpisah dari bangunan utama. Ini titik tertinggi masjid dan melambangkan panggilan salat yang terdengar jauh ke kota. Pada model, menara ini naik sampai tinggi skala penuh 1,0 meter."
+      "en": "The tall single minaret stands apart from the main building. It is the highest point of the mosque. There is only one minaret, as a symbol of the oneness of God. In the model, this tower rises to the full 1.0 meter scale height.",
+      "id": "Menara tunggal yang tinggi berdiri terpisah dari bangunan utama. Ini titik tertinggi masjid. Jumlahnya hanya satu, sebagai lambang keesaan Allah. Pada model, menara ini naik sampai tinggi skala penuh 1,0 meter."
     }
   },
   {
     "id": "ruang-salat",
     "slot": "hotspot-ruang-salat",
-    "position": "0m 0.22m 0.34m",
+    "position": "0m 0.13m 0.35m",
     "normal": "0m 0m 1m",
     "label": {
       "en": "Main Prayer Hall",
@@ -56,8 +56,8 @@
   {
     "id": "serambi",
     "slot": "hotspot-serambi",
-    "position": "0m 0.06m 0.55m",
-    "normal": "0m 0.3m 1m",
+    "position": "-0.15m 0.305m 0.25m",
+    "normal": "0m 0.7m 0.7m",
     "label": {
       "en": "Terrace / Platform",
       "id": "Serambi / Teras"
@@ -67,14 +67,14 @@
       "id": "Serambi / Teras"
     },
     "body": {
-      "en": "The stepped platform forms the base of the mosque. These wide terraces create a transition from the ground to the prayer hall, giving the building a strong and grounded appearance. In the real mosque, this area also welcomes visitors before entering.",
-      "id": "Platform bertingkat membentuk dasar masjid. Teras lebar ini menjadi peralihan dari tanah ke ruang salat, memberi kesan bangunan yang kokoh. Di masjid asli, area ini juga menyambut pengunjung sebelum masuk."
+      "en": "In this model, the terrace is the set of three steps on the flat roof, just below the dome. The real mosque also has a large courtyard surrounded by arcades that lead to the minaret. That area is not included in this model.",
+      "id": "Pada model ini, teras adalah tiga undakan di atas atap datar, tepat di bawah kubah. Masjid aslinya juga punya pelataran luas yang dikelilingi selasar dan terhubung ke menara. Area itu tidak dibuat di model ini."
     }
   },
   {
     "id": "menara-sudut",
     "slot": "hotspot-menara-sudut",
-    "position": "0.60m 0.63m 0.58m",
+    "position": "0.379m 0.335m 0.342m",
     "normal": "0.7m 0m 0.7m",
     "label": {
       "en": "Corner Minaret",
@@ -85,8 +85,8 @@
       "id": "Menara Sudut"
     },
     "body": {
-      "en": "Four smaller corner minarets stand at the corners of the mosque complex. Together with the main minaret, they frame the building and emphasize its grand scale. This hotspot marks one corner tower visible from the front-right side.",
-      "id": "Empat menara sudut yang lebih kecil berdiri di sudut-sudut kompleks masjid. Bersama menara utama, menara-menara ini membingkai bangunan dan menegaskan skalanya yang megah. Hotspot ini menandai satu menara sudut yang terlihat dari sisi depan-kanan."
+      "en": "This model has four small towers at the corners of the building. They were added when the geometry was made in Module 3. The real Istiqlal Mosque has only one minaret, the Main Minaret. This hotspot marks the front-right corner tower.",
+      "id": "Model ini punya empat menara kecil di sudut bangunan. Keempatnya ditambahkan saat geometri dibuat di Modul 3. Masjid Istiqlal yang asli hanya punya satu menara, yaitu Menara Utama. Hotspot ini menandai menara sudut depan-kanan."
     }
   }
 ]
