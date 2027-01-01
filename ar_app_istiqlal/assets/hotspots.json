@@ -1,0 +1,92 @@
+[
+  {
+    "id": "kubah",
+    "slot": "hotspot-kubah",
+    "position": "0m 0.58m 0.18m",
+    "normal": "0m 0.5m 1m",
+    "label": {
+      "en": "Main Dome",
+      "id": "Kubah Utama"
+    },
+    "title": {
+      "en": "Main Dome",
+      "id": "Kubah Utama"
+    },
+    "body": {
+      "en": "The big dome is the most recognizable part of Istiqlal Mosque. Its wide, round shape covers the main prayer hall. In this 3D model the dome sits on top of the central building, showing the mosque's landmark silhouette in Jakarta.",
+      "id": "Kubah besar adalah bagian paling mudah dikenali dari Masjid Istiqlal. Bentuknya bulat dan lebar menaungi ruang salat utama. Pada model 3D ini kubah berada di puncak bangunan utama, menampilkan siluet khas masjid di Jakarta."
+    }
+  },
+  {
+    "id": "menara-utama",
+    "slot": "hotspot-menara-utama",
+    "position": "-0.65m 0.94m -0.52m",
+    "normal": "-1m 0m 0m",
+    "label": {
+      "en": "Main Minaret",
+      "id": "Menara Utama"
+    },
+    "title": {
+      "en": "Main Minaret",
+      "id": "Menara Utama"
+    },
+    "body": {
+      "en": "The tall single minaret stands apart from the main building. It is the highest point of the mosque and symbolizes the call to prayer reaching far across the city. In the model, this tower rises to the full 1.0 meter scale height.",
+      "id": "Menara tunggal yang tinggi berdiri terpisah dari bangunan utama. Ini titik tertinggi masjid dan melambangkan panggilan salat yang terdengar jauh ke kota. Pada model, menara ini naik sampai tinggi skala penuh 1,0 meter."
+    }
+  },
+  {
+    "id": "ruang-salat",
+    "slot": "hotspot-ruang-salat",
+    "position": "0m 0.22m 0.34m",
+    "normal": "0m 0m 1m",
+    "label": {
+      "en": "Main Prayer Hall",
+      "id": "Ruang Salat Utama"
+    },
+    "title": {
+      "en": "Main Prayer Hall",
+      "id": "Ruang Salat Utama"
+    },
+    "body": {
+      "en": "The large rectangular block is the main prayer hall. This is the central space where worshippers gather. Its front facade faces forward in the model, with rows of vertical panels representing the building's distinctive exterior.",
+      "id": "Balok persegi besar ini adalah ruang salat utama. Inilah ruang pusat tempat jamaah berkumpul. Fasad depannya menghadap ke depan pada model, dengan deretan panel vertikal yang mewakili tampilan luar bangunan yang khas."
+    }
+  },
+  {
+    "id": "serambi",
+    "slot": "hotspot-serambi",
+    "position": "0m 0.06m 0.55m",
+    "normal": "0m 0.3m 1m",
+    "label": {
+      "en": "Terrace / Platform",
+      "id": "Serambi / Teras"
+    },
+    "title": {
+      "en": "Terrace / Platform",
+      "id": "Serambi / Teras"
+    },
+    "body": {
+      "en": "The stepped platform forms the base of the mosque. These wide terraces create a transition from the ground to the prayer hall, giving the building a strong and grounded appearance. In the real mosque, this area also welcomes visitors before entering.",
+      "id": "Platform bertingkat membentuk dasar masjid. Teras lebar ini menjadi peralihan dari tanah ke ruang salat, memberi kesan bangunan yang kokoh. Di masjid asli, area ini juga menyambut pengunjung sebelum masuk."
+    }
+  },
+  {
+    "id": "menara-sudut",
+    "slot": "hotspot-menara-sudut",
+    "position": "0.60m 0.63m 0.58m",
+    "normal": "0.7m 0m 0.7m",
+    "label": {
+      "en": "Corner Minaret",
+      "id": "Menara Sudut"
+    },
+    "title": {
+      "en": "Corner Minaret",
+      "id": "Menara Sudut"
+    },
+    "body": {
+      "en": "Four smaller corner minarets stand at the corners of the mosque complex. Together with the main minaret, they frame the building and emphasize its grand scale. This hotspot marks one corner tower visible from the front-right side.",
+      "id": "Empat menara sudut yang lebih kecil berdiri di sudut-sudut kompleks masjid. Bersama menara utama, menara-menara ini membingkai bangunan dan menegaskan skalanya yang megah. Hotspot ini menandai satu menara sudut yang terlihat dari sisi depan-kanan."
+    }
+  }
+]

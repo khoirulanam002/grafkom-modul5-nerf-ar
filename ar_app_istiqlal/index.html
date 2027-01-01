@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Masjid Istiqlal AR Explainer</title>
+  <meta name="description" content="Model 3D Masjid Istiqlal (dari Modul 2/3/4) ditampilkan sebagai AR explainer ala Modul 5: letakkan di dunia nyata lalu ketuk bagiannya untuk belajar.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Istiqlal <span class="accent">AR Explainer</span></h1>
+    <div class="topbar-controls">
+      <button id="lang-toggle" class="pill-button" aria-label="Toggle language">EN / ID</button>
+      <button id="quiz-toggle" class="pill-button" aria-pressed="false">Mode kuis: mati</button>
+    </div>
+  </header>
+
+  <main>
+    <model-viewer
+        id="viewer"
+        src="assets/istiqlal.glb"
+        alt="Model 3D Masjid Istiqlal Jakarta dengan kubah utama, menara, ruang salat, dan serambi bertingkat"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="fixed"
+        ar-placement="floor"
+        camera-controls
+        touch-action="pan-y"
+        shadow-intensity="1"
+        exposure="1.0"
+        environment-image="neutral"
+        camera-orbit="35deg 70deg 1.6m"
+        min-camera-orbit="auto 20deg auto"
+        max-camera-orbit="auto 100deg auto"
+        field-of-view="30deg">
+
+      <div class="poster" slot="poster">
+        <p>Memuat model Masjid Istiqlal&hellip;</p>
+      </div>
+
+      <button slot="ar-button" id="ar-button" class="pill-button ar-button">
+        View in your space (AR)
+      </button>
+
+      <!-- Hotspot buttons are injected here by app.js from assets/hotspots.json -->
+    </model-viewer>
+
+    <aside id="info-panel" class="info-panel" hidden>
+      <button id="info-close" class="info-close" aria-label="Close">&times;</button>
+      <h2 id="info-title"></h2>
+      <p id="info-text"></p>
+    </aside>
+
+    <div id="quiz-banner" class="quiz-banner" hidden>
+      <span id="quiz-prompt">Ketuk bagian: <strong id="quiz-target"></strong></span>
+      <span id="quiz-score"></span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Model 3D Masjid Istiqlal dibuat dari tugas Modul 2 (denah), Modul 3 (geometri + tekstur), dan Modul 4 (scene Godot). Ditampilkan ulang sebagai AR explainer (Modul 5). Tekstur berbasis foto referensi; lihat README untuk provenance.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
