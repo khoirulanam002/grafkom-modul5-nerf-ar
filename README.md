@@ -14,26 +14,126 @@ space" launches a real AR session.
 
 ## Quick start
 
-```bash
-cd code/Module5
+Jalankan **berurutan** dari folder root project ini (`Module5/`).
+
+### 0. Berapa terminal yang perlu dibuka?
+
+**Cukup SATU terminal untuk seluruh pipeline, dipakai ulang terus** -- tidak perlu
+membuka terminal baru per langkah. Aturannya cuma satu:
+
+- Kalau setelah perintah jalan **prompt kembali** (`PS D:\...\Module5>`), skripnya
+  sudah selesai, jadi langsung ketik perintah berikutnya di terminal yang sama.
+- Kalau kursor **menggantung dan prompt tidak kembali**, prosesnya masih hidup
+  (blocking). Terminal itu terkunci sampai ditekan `Ctrl + C`.
+
+Semua skrip Python di modul ini berhenti sendiri: `ray_generator.py`,
+`volume_render.py`, `capture.py`, `fit_nerf_toy.py`, `nerf_bug.py`, `tests.py`,
+`make_temple_glb.py`, `lab3_make_hotspots.py`, `lab1_*`, `lab2_*`,
+`make_figures_m5.py`, `make_docx_m5.py`. **Satu-satunya pengecualian** adalah
+`python -m http.server 8743` di Langkah 3: server itu tidak pernah selesai.
+
+| Sub-langkah | Terminal | Catatan |
+|---|---|---|
+| 1. `pip install -r requirements.txt` | T1 | selesai sendiri |
+| 2. `ray_generator.py` sampai `tests.py` | T1 | selesai sendiri; `capture.py` harus sebelum `fit_nerf_toy.py` |
+| 3. `cd ar_app` lalu `make_temple_glb.py` | T1 | selesai sendiri |
+| 3. `lab3_make_hotspots.py` | T1 | WAJIB setelah `make_temple_glb.py`, karena menimpa `hotspots.json` |
+| 3. `python -m http.server 8743` | T1 (biarkan hidup) | blocking, jangan ditutup |
+| 3. buka `http://localhost:8743/index.html` | browser | browser bukan terminal |
+| 3. `verify_ar_app.py`, `lab3_occlusion_test.py`, `lab3_mechanism_probe.py` | T2 | butuh server di T1 tetap hidup |
+| 4. `lab1_*`, `lab2_*` dari root | T1 | selesai sendiri |
+| 5. `make_figures_m5.py`, `make_docx_m5.py` | T1 | selesai sendiri |
+
+Jadi totalnya **2 terminal** untuk seluruh modul: T1 untuk semua skrip, T2 hanya
+selama memeriksa aplikasi AR saat server menyala. Setelah selesai, matikan server
+dengan `Ctrl + C` di T1, lalu T1 bisa dipakai lagi untuk Langkah 5.
+
+Jangan membuka terminal baru untuk tiap langkah: `cd ar_app` dan aktivasi venv
+hanya berlaku di terminal tempat perintah itu dijalankan. Terminal baru mulai lagi
+dari home dan tanpa venv, sehingga muncul `file not found` atau
+`ModuleNotFoundError: No module named 'numpy'`.
+
+### 1. Instalasi dependensi
+
+```powershell
 python -m pip install -r requirements.txt
+```
+
+### 2. Jalankan pipeline baseline Modul 5
+
+```powershell
 python ray_generator.py             # E1: pinhole ray through pixel (400,240)
 python volume_render.py             # E2: composite 3 samples -> 1 pixel
-python capture.py                   # writes data/pusaka_capture/ (8 synthetic views)
-python fit_nerf_toy.py              # trains a voxel grid on the capture; novel-view PSNR
+python capture.py                   # menulis data/pusaka_capture/ (8 synthetic views)
+python fit_nerf_toy.py              # melatih voxel grid pada capture; novel-view PSNR
 python nerf_bug.py                  # diagnose-and-fix: 2 clustered views vs 8 spread views
 python tests.py                     # -> ALL CHECKS PASSED (17 ok), ~10 s
+```
 
+Urutan penting: `capture.py` harus dijalankan sebelum `fit_nerf_toy.py`.
+
+Output/hasil yang diharapkan:
+- `ray_generator.py`: direction normalised `(0.625, -0.000, -0.781)`
+- `volume_render.py`: final pixel colour `(0.5, 0.25, 0.25)`, bobot+background = `1.0`
+- `fit_nerf_toy.py`: mean training-view PSNR ~`20.69 dB`, novel view ~`14.44 dB`
+- `nerf_bug.py`: perbaikan novel-view ~`+2.71 dB` (8 view tersebar mengalahkan 2 view berdekatan)
+- `tests.py`: `ALL CHECKS PASSED (17 ok)`
+
+### 3. Jalankan AR app (Lab 3)
+
+```powershell
 cd ar_app
-python make_temple_glb.py           # writes assets/pusaka_temple.glb + hotspots.json
-python -m http.server 8743          # serve the app (needed for the hotspots.json fetch)
-# open http://localhost:8743/index.html in a browser -- or on a phone on the
-# same network, open http://<your-computer-ip>:8743/index.html and tap
-# "View in your space" for real AR.
+python make_temple_glb.py           # menulis assets/pusaka_temple.glb + hotspots.json
+python -m http.server 8743          # serve app (dibutuhkan untuk fetch hotspots.json)
+```
 
-# optional, heavier: automated headless-browser verification (see below)
-pip install playwright && python -m playwright install chromium
+Buka di browser:
+- http://localhost:8743/index.html
+
+Dari HP (jaringan Wi-Fi yang sama), buka `http://<IP-komputer-anda>:8743/index.html` lalu tap **"View in your space"** untuk AR.
+Hentikan server dengan `Ctrl + C`.
+
+Verifikasi otomatis AR app (opsional, butuh Playwright). **Jalankan di terminal kedua (T2)**, karena T1 sedang dipakai server di atas:
+
+```powershell
+pip install playwright
+python -m playwright install chromium
 python verify_ar_app.py             # -> ALL CHECKS PASSED (10 ok)
+```
+
+Setelah semua pemeriksaan selesai, kembali ke T1 dan tekan `Ctrl + C` untuk
+mematikan server. Tidak perlu menutup T2 -- terminal itu bisa dipakai lagi
+untuk Langkah 4 dan 5.
+
+### 4. Jalankan script Lab 1-3 (pengerjaan mahasiswa)
+
+Dari root project (`Module5/`):
+
+```powershell
+python lab1_pinhole_trace.py        # Lab 1
+python lab2_my_scene.py             # Lab 2
+python lab2_gradient_break.py       # Lab 2
+python lab2_improvements.py         # Lab 2
+```
+
+Dari folder `ar_app/`:
+
+```powershell
+python lab3_make_hotspots.py        # Lab 3 (jalankan SETELAH make_temple_glb.py)
+python lab3_occlusion_test.py       # Lab 3
+python lab3_mechanism_probe.py      # Lab 3
+python lab3_geometry_check.py       # Lab 3
+```
+
+`lab3_make_hotspots.py` boleh di T1 (selesai sendiri). Tiga skrip `lab3_*` yang
+lain menghubungi browser di `http://127.0.0.1:8743`, jadi jalankan di **T2**
+selama server Langkah 3 masih hidup.
+
+### 5. Build ulang gambar/laporan (opsional)
+
+```powershell
+python make_figures_m5.py           # membangun ulang figures/ (PNG + PDF)
+python make_docx_m5.py              # membangun ulang LAPORAN_MODUL5.docx
 ```
 
 ## Unit table
@@ -135,9 +235,9 @@ python verify_ar_app.py             # -> ALL CHECKS PASSED (10 ok)
    the `.glb` in a real WebGL canvas, all 5 hotspots inject and respond to
    taps with the correct bilingual text, and the "View in your space" button
    is present. Before this module fully meets the MASTER Definition of Done,
-   open <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> â€”
+   open <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> GÇö
    now live over HTTPS, so Scene Viewer and Quick Look will actually
-   activate â€” on an actual Android phone (Chrome, triggers Scene
+   activate GÇö on an actual Android phone (Chrome, triggers Scene
    Viewer) and an iPhone (Safari, triggers Quick Look via a generated
    `.usdz` -- see the note in `Module5_EN.tex`) and confirm the model
    anchors to a real surface at a plausible scale. Record the device +
@@ -166,7 +266,7 @@ python verify_ar_app.py             # -> ALL CHECKS PASSED (10 ok)
 
 ---
 
-# Student submission â€” Module 5 labs (added 2026-12-10)
+# Student submission GÇö Module 5 labs (added 2026-12-10)
 
 Everything below this line was added by the student; nothing above it was edited.
 
@@ -174,40 +274,40 @@ Everything below this line was added by the student; nothing above it was edited
 
 | document | what it is |
 |---|---|
-| **[`PANDUAN_PROJECT_MODUL5.md`](PANDUAN_PROJECT_MODUL5.md)** | **Read this first.** The outline (*garis besar*) of every instruction in `Module5_EN.pdf`, mapped to where it is answered â€” including Â§1.3's industry table and Â§10.2's one-command-per-task table. Written in Indonesian. |
-| **[`PRELIMINARY_STUDY_MODULE5.md`](PRELIMINARY_STUDY_MODULE5.md)** | The Pre-Module assignment (Â§4), Q1â€“Q5, with the by-hand ray (Q1b) and compositing (Q2c) worked digit by digit. |
-| **[`LAPORAN_MODUL5.md`](LAPORAN_MODUL5.md)** | Lab 1, Lab 2, Lab 3 and the Analysis Assignment (A1â€“A5), with every transcript. |
+| **[`PANDUAN_PROJECT_MODUL5.md`](PANDUAN_PROJECT_MODUL5.md)** | **Read this first.** The outline (*garis besar*) of every instruction in `Module5_EN.pdf`, mapped to where it is answered GÇö including -º1.3's industry table and -º10.2's one-command-per-task table. Written in Indonesian. |
+| **[`PRELIMINARY_STUDY_MODULE5.md`](PRELIMINARY_STUDY_MODULE5.md)** | The Pre-Module assignment (-º4), Q1GÇôQ5, with the by-hand ray (Q1b) and compositing (Q2c) worked digit by digit. |
+| **[`LAPORAN_MODUL5.md`](LAPORAN_MODUL5.md)** | Lab 1, Lab 2, Lab 3 and the Analysis Assignment (A1GÇôA5), with every transcript. |
 | **`LAPORAN_MODUL5.docx`** | The Word report: the two documents above plus a 13-figure appendix. **73 pages**, rendered from the Markdown by `make_docx_m5.py`, so the two can never disagree. |
 | **`figures/`** | 13 figures, each as `.png` *and* vector `.pdf`. Rebuild them all with `python make_figures_m5.py`. |
 
-> **Note on the lab count.** The module contains **three** graded labs (Â§14.1, Â§14.2, Â§14.3).
+> **Note on the lab count.** The module contains **three** graded labs (-º14.1, -º14.2, -º14.3).
 > There is no Lab 4: the section following Lab 3 is *Optional Extension Labs*, which the module
-> itself marks "reading / exploration only â€” not graded". It is answered as reading in
+> itself marks "reading / exploration only GÇö not graded". It is answered as reading in
 > `LAPORAN_MODUL5.md` Appendix C.
 
 **Extra dependency, not in the lecturer's `requirements.txt`:** `make_docx_m5.py` needs
 `python-docx` (`pip install python-docx`). Nothing in the lecturer's pipeline needs it, and
 `requirements.txt` was left unedited; the `.docx` is a convenience, the Markdown is the source.
 
-**Lab 3 item 3 is live:** <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> â€”
+**Lab 3 item 3 is live:** <https://khoirulanam002.github.io/grafkom-modul5-nerf-ar/ar_app/> GÇö
 served from <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar>, and verified against the
 live HTTPS URL by the lecturer's own `verify_ar_app.py` (**ALL CHECKS PASSED, 10 ok**).
 
 **One thing is still not done**, and is declared rather than quietly skipped: the
 **physical-device AR test**. Headless Chromium reports `canActivateAR = false`, so the final
-WebXR / Scene Viewer / Quick Look handoff has been verified up to â€” but not through â€” the point
+WebXR / Scene Viewer / Quick Look handoff has been verified up to GÇö but not through GÇö the point
 where a real phone takes over. The host is now HTTPS, which is the prerequisite that was missing,
 so the test is a phone away rather than blocked (see "Known deviations" item 4).
 
 ## Asset provenance
 
-> **Asset provenance â€” `ar_app/assets/pusaka_temple.glb`:** procedurally generated from source by
-> `ar_app/make_temple_glb.py` (this repository; deterministic, no RNG; byte-reproducible â€”
-> sha256 `71f19e78b54a10d55d95bf84ff5c5946â€¦`, 9604 bytes). **Not** downloaded, **not** scanned,
+> **Asset provenance GÇö `ar_app/assets/pusaka_temple.glb`:** procedurally generated from source by
+> `ar_app/make_temple_glb.py` (this repository; deterministic, no RNG; byte-reproducible GÇö
+> sha256 `71f19e78b54a10d55d95bf84ff5c5946GÇª`, 9604 bytes). **Not** downloaded, **not** scanned,
 > **not** AI-generated, and **not** derived from any third-party model. Original author: the student
 > submitting this repository. Licence: **CC0-1.0 / public domain**. The educational hotspot text in
 > `ar_app/assets/hotspots.json` is student-written; its factual claims are sourced in that file's own
-> `sources` field and in `LAPORAN_MODUL5.md` Â§3.1. The model is **NOT** a measurement of any real
+> `sources` field and in `LAPORAN_MODUL5.md` -º3.1. The model is **NOT** a measurement of any real
 > heritage site; no scan of a real temple was made or used.
 
 ## Run order (one addition to the Quick start above)
@@ -224,23 +324,23 @@ python lab3_make_hotspots.py   # <-- MUST be last: installs the student's Lab 3 
 
 ## Verified (student run)
 
-> **Verified** â€” 2026-12-10, Windows 10 Pro 19045.6466, Python 3.11.3.
-> `python tests.py` â†’ **ALL CHECKS PASSED (17 ok)** in ~28 s, under **both NumPy 1.26.4 and
+> **Verified** GÇö 2026-12-10, Windows 10 Pro 19045.6466, Python 3.11.3.
+> `python tests.py` GåÆ **ALL CHECKS PASSED (17 ok)** in ~28 s, under **both NumPy 1.26.4 and
 > NumPy 2.4.6**, with identical numbers (gradient max\|err\| **4.89e-11**; view-coverage gap
 > **+2.71 dB**). All of `ray_generator.py` / `volume_render.py` / `capture.py` / `fit_nerf_toy.py` /
 > `nerf_bug.py` reproduce the transcripts in `Module5_EN.pdf` **exactly**.
-> `make_temple_glb.py` â†’ `pusaka_temple.glb`, 9604 bytes, **byte-identical on a clean rebuild in a
+> `make_temple_glb.py` GåÆ `pusaka_temple.glb`, 9604 bytes, **byte-identical on a clean rebuild in a
 > fresh venv under a different NumPy major version**.
-> `verify_ar_app.py` â†’ **ALL CHECKS PASSED (10 ok)** in headless Chromium (Playwright 1.65.3 /
+> `verify_ar_app.py` GåÆ **ALL CHECKS PASSED (10 ok)** in headless Chromium (Playwright 1.65.3 /
 > Chromium 159.0.8154.6, `--use-gl=swiftshader`), against both the working copy and the clean clone, serving the student's
 > own Lab 3 hotspot content.
-> `lab3_occlusion_test.py` â†’ 72 viewpoints swept, 0 uncaught JS errors.
-> `lab3_geometry_check.py` â†’ an independent back-face predicate reproduces **360/360** live browser
+> `lab3_occlusion_test.py` GåÆ 72 viewpoints swept, 0 uncaught JS errors.
+> `lab3_geometry_check.py` GåÆ an independent back-face predicate reproduces **360/360** live browser
 > hotspot decisions.
 > **Physical device AR tested on: NONE.** No real WebXR / Android Scene Viewer / iOS Quick Look
 > session was launched on hardware; the live page reports `canActivateAR = false` in desktop headless
 > Chromium. "Known deviations" item 4 above therefore **remains open**.
-> **Published and live** â€” 2026-12-11, pushed with the owner's authorisation to
+> **Published and live** GÇö 2026-12-11, pushed with the owner's authorisation to
 > <https://github.com/khoirulanam002/grafkom-modul5-nerf-ar> (initial publication commit
 > `349d5703c002f840325d7fff720c75060d782587`, 92 files; local `HEAD` == `origin/main` ==
 > `origin/gh-pages`; `Module5_EN.pdf` deliberately absent from the tree).
@@ -248,35 +348,35 @@ python lab3_make_hotspots.py   # <-- MUST be last: installs the student's Lab 3 
 > Verified against that live URL, not just locally: every asset returns HTTP 200 with the right
 > content type (`index.html`, `style.css`, `app.js`, `assets/pusaka_temple.glb` as
 > `model/gltf-binary`, `assets/hotspots.json`), the served `.glb` is **sha256-identical** to the
-> local file (`71f19e78b54a10d55d95bf84ff5c5946â€¦`, 9604 bytes â€” so `.gitattributes` held through
+> local file (`71f19e78b54a10d55d95bf84ff5c5946GÇª`, 9604 bytes GÇö so `.gitattributes` held through
 > GitHub's own checkout), and the **lecturer's own unmodified** `verify_ar_app.py`, pointed at the
 > live HTTPS base URL, reports **ALL CHECKS PASSED (10 ok)** against the student's own Lab 3
 > hotspot content. The sub-path hazard had been rehearsed beforehand on `localhost:8751` under
-> `.../pusaka3d-ar/` (also 10 ok). See `LAPORAN_MODUL5.md` Â§3.3.
+> `.../pusaka3d-ar/` (also 10 ok). See `LAPORAN_MODUL5.md` -º3.3.
 
 ## Changes to the lecturer's files
 
 Two, both for defects, both with the original preserved alongside:
 
-1. **`ar_app/app.js`** â€” a 4-line fix to the language toggle, which did not re-render an
+1. **`ar_app/app.js`** GÇö a 4-line fix to the language toggle, which did not re-render an
    already-open info panel (its own comment claimed it did; `verify_ar_app.py` missed it because the
    script re-clicks the hotspot after toggling). Original: `ar_app/app.js.orig`.
-2. **`ar_app/index.html`** â€” the footer still read "Educational text describes generic
+2. **`ar_app/index.html`** GÇö the footer still read "Educational text describes generic
    Hindu-Buddhist candi cosmology, not any single named real site", which the student's Lab 3
    content made false on both counts (the theme is construction/conservation, and it names Borobudur
    and Prambanan). Corrected to state the real theme and point at the JSON's own `sources` field.
    Original: `ar_app/index.html.orig`.
 
-Diffs, reasoning and regression tests: `LAPORAN_MODUL5.md` Â§3.1.
+Diffs, reasoning and regression tests: `LAPORAN_MODUL5.md` -º3.1.
 
 Two findings about the lecturer's code are reported but **not** patched, since they are the
 lecturer's calls to make:
 
-1. **`tests.py` does not exercise the `alpha == 1` guard** in `nerf_toy.backward_grid()` â€” in that
+1. **`tests.py` does not exercise the `alpha == 1` guard** in `nerf_toy.backward_grid()` GÇö in that
    test's configuration `alpha` never exceeds 0.5696, so the guard is dead code there and deleting it
    does not fail the suite. With one opaque sample it produces 44 non-finite gradients. Suggested
-   fix: a saturated-density case plus `np.isfinite(...).all()` assertions (`LAPORAN_MODUL5.md` Â§2.3).
-2. **`<model-viewer>` back-face-culls hotspots; it does not occlusion-cull them.** Â§11's
-   walk-through says "positions and occlusion-culls them automatically" â€” the positioning is exact,
+   fix: a saturated-density case plus `np.isfinite(...).all()` assertions (`LAPORAN_MODUL5.md` -º2.3).
+2. **`<model-viewer>` back-face-culls hotspots; it does not occlusion-cull them.** -º11's
+   walk-through says "positions and occlusion-culls them automatically" GÇö the positioning is exact,
    but a hotspot buried inside solid geometry is reported fully visible. Harmless for this convex
-   model, measured in `LAPORAN_MODUL5.md` Â§3.2.
+   model, measured in `LAPORAN_MODUL5.md` -º3.2.

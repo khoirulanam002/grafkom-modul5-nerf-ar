@@ -255,7 +255,7 @@ kedipan. P3 benar. P4 mekanismenya benar tetapi gejalanya salah — kamera terku
 | A2 | Renderer from-scratch dan gradiennya | Laporan §A2 |
 | A3 | Diagnosis dari bukti | Laporan §A3 |
 | A4 | Aplikasi AR + keputusan berprediksi | Laporan §A4 |
-| A5 | Provenance & refleksi | Laporan §A5 |
+| A5 | Reproducibility & viva | Laporan §A5 |
 
 Modul juga meminta kesiapan **viva**: menjalankan `python tests.py` di depan penguji dan
 menelusuri satu commit. Perintah itu ada di §4 di atas; hasilnya **17 ok** dalam 27,9 detik

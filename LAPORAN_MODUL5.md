@@ -1435,7 +1435,7 @@ expected flicker at grazing angles — and that `stupa`, the model's highest poi
 robust at ~100 % visible. I also predicted that *if* `body` were wrongly shown from a low camera, that
 would prove the culling is normal-only rather than a depth raycast.
 
-Measured over 36 azimuths × 3 polar angles: `relief` **does not flicker at all** (a crisp 165° arc),
+Measured over 24 azimuths × 3 polar angles: `relief` **does not flicker at all** (a crisp 165° arc),
 and `stupa` is 100 % visible at polar 30° and 75° but **0 % at polar 100°** — culled at every one of
 24 azimuths. **I had it backwards.** The reason is that the decision is not geometric: the probe in
 `lab3_mechanism_probe.py` shows a hotspot **buried in the middle of solid stone** is reported fully
