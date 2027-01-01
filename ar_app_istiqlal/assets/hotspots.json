@@ -59,12 +59,12 @@
     "position": "-0.15m 0.305m 0.25m",
     "normal": "0m 0.7m 0.7m",
     "label": {
-      "en": "Terrace / Platform",
-      "id": "Serambi / Teras"
+      "en": "Stepped Terrace",
+      "id": "Teras Bertingkat"
     },
     "title": {
-      "en": "Terrace / Platform",
-      "id": "Serambi / Teras"
+      "en": "Stepped Terrace",
+      "id": "Teras Bertingkat"
     },
     "body": {
       "en": "In this model, the terrace is the set of three steps on the flat roof, just below the dome. The real mosque also has a large courtyard surrounded by arcades that lead to the minaret. That area is not included in this model.",

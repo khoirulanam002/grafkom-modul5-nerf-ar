@@ -20,7 +20,7 @@ Viewer AR untuk Masjid Istiqlal, dibuat dari hasil tugas Modul 2, 3, dan 4. Apli
 | 1 | Kubah Utama (Main Dome) | sisi depan kubah besar |
 | 2 | Menara Utama (Main Minaret) | batang menara tinggi di kiri belakang |
 | 3 | Ruang Salat Utama (Main Prayer Hall) | tengah dinding depan |
-| 4 | Serambi / Teras (Terrace / Platform) | undakan di atap, di bawah kubah |
+| 4 | Teras Bertingkat (Stepped Terrace) | undakan di atap, di bawah kubah |
 | 5 | Menara Sudut (Corner Minaret) | menara kecil di sudut depan kanan |
 
 ## Mencoba AR di HP
